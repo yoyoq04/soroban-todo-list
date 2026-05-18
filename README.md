@@ -1,118 +1,71 @@
-# Stellar Notes DApp
-
-**Stellar Notes DApp** - Blockchain-Based Decentralized Note-Taking System
+# Soroban Todo List DApp
+Soroban Todo List DApp - Blockchain-Based Decentralized Task Management System
 
 ## Project Description
+Soroban Todo List DApp is a decentralized smart contract solution built on the Stellar blockchain using the Soroban SDK. It provides a secure, immutable platform for managing personal tasks and to-do items directly on the blockchain ledger. The contract ensures that your data is stored transparently and is only manageable through predefined smart contract functions, eliminating reliance on centralized database providers or cloud trackers.
 
-Stellar Notes DApp is a decentralized smart contract solution built on the Stellar blockchain using Soroban SDK. It provides a secure, immutable platform for managing personal notes directly on the blockchain. The contract ensures that your data is stored transparently and is only manageable through predefined smart contract functions, eliminating reliance on centralized database providers.
-
-The system allows users to create, view, and delete notes, leveraging the efficiency and security of the Stellar network. Each note is uniquely identified and stored within the contract's instance storage, ensuring data persistence and reliability.
+The system allows users to add tasks, track total task counts, and retrieve specific items using a robust composite storage design, leveraging the high efficiency and speed of the Stellar network.
 
 ## Project Vision
+Our vision is to introduce sovereign task tracking to the digital workspace by:
 
-Our vision is to revolutionize personal productivity in the digital age by:
-
-- **Decentralizing Data**: Moving note-taking from centralized servers to a global, distributed blockchain
-- **Ensuring Ownership**: Empowering users to have complete control and ownership over their digital thoughts and information
-- **Guaranteeing Immutability**: Providing a permanent, tamper-proof record of notes that cannot be altered or deleted by third parties
-- **Enhancing Privacy**: Leveraging blockchain security to protect personal information from unauthorized access
-- **Building Trustless Systems**: Creating a platform where data integrity is guaranteed by code, not by company promises
-
-We envision a future where digital information is truly personal and sovereign, empowering individuals with complete autonomy over their digital assets.
+- **Decentralizing Productivity Data**: Moving daily planning and task logs from centralized servers to a global, distributed blockchain.
+- **Ensuring Complete Data Control**: Empowering users to have absolute ownership and privacy over their personal schedule records.
+- **Guaranteeing Ledger Immutability**: Providing a permanent, tamper-proof audit trail of completed items that cannot be altered or wiped out by server failures.
 
 ## Key Features
 
-### 1. **Simple Note Creation**
+### 1. **On-Chain Task Creation**
+- Append new tasks to your personal to-do list with a single function call.
+- Automated sequential ID generation for unique task tracking.
+- Implements stateful persistence on Stellar's instance storage layer.
 
-- Create notes with just one function call
-- Specify title and content for each note
-- Automated ID generation for unique identification
-- Persistent storage on the Stellar blockchain
+### 2. **Global Tracking State**
+- Keeps a live, real-time counter of total created tasks on-chain.
+- Easily fetch aggregate metrics to sync seamlessly with frontend progress bars.
 
-### 2. **Efficient Data Retrieval**
+### 3. **Defensive Data Retrieval**
+- Quickly look up individual tasks by their unique ID string.
+- Includes default fallback handling that gracefully returns errors or placeholders if an item doesn't exist.
 
-- Fetch all stored notes in a single call
-- Structured data representation for easy frontend integration
-- Quick access to your entire note collection
-- Real-time synchronization with the blockchain state
+## Smart Contract Architecture
+The decentralized backend exposes three core developer functions to manage the task ledger:
 
-### 3. **Secure Deletion**
+### Exported Functions
+- add_todo — Appends a new task item to storage and increments the global tracking index. Returns the generated Task ID.
+- get_count — Reads and returns the total number of tasks logged in the contract instance.
+- get_todo — Looks up a task by its ID. Returns the text if found, or "Not Found" if the ID doesn't exist.
 
-- Remove specific notes using their unique IDs
-- Permanent removal from the contract storage
-- Clean and efficient storage management
-- Immediate update of the note list after deletion
+### Network Deployment Details
 
-### 4. **Transparency and Security**
+- **Network**: Stellar Testnet
+- **Target Architecture**: wasm32v1-none
+- **Contract Address**: CBR25RGBQTMG4ZYSGWOPGVBC5XYU6ZQFNUQGAAJKY3BA37N2XEV2STCU
 
-- View all note activities on the blockchain
-- Blockchain-based verification of all storage actions
-- Immutable records of note creation and deletion
-- Protected against unauthorized modifications
+## Technical Setup & Requirements
 
-### 5. **Stellar Network Integration**
+- **Language**: Rust (Stable toolchain)
+- **Framework**: Soroban SDK
+- **Compiler Target**: wasm32v1-none
 
-- Leverages the high speed and low cost of Stellar
-- Built using the modern Soroban Smart Contract SDK
-- Scalable architecture for growing note collections
-- Interoperable with other Stellar-based services
+### Interacting via Stellar CLI
+- To build the contract locally from your workspace root:
+stellar contract build
 
-## Contract Details
+- To append a new task item directly to the blockchain ledger:
+stellar contract invoke \
+  --id CBR25RGBQTMG4ZYSGWOPGVBC5XYU6ZQFNUQGAAJKY3BA37N2XEV2STCU \
+  --source-account developer \
+  --network testnet \
+  -- \
+  add_todo \
+  --text "Verify my Soroban smart contract works"
 
-- Contract Address: CBLU4IUASQ4WUMOXBFLZRSBBLILGOH33GS4LUPKFBCCCMJCDQNMF7G2M
-  (Screenshot has been removed)
-
-## Future Scope
-
-### Short-Term Enhancements
-
-1. **Note Encryption**: Support for end-to-end encryption of note content for enhanced privacy
-2. **Category Management**: Add tags and categories to organize notes efficiently
-3. **Rich Text Support**: Extend support beyond plain text to include Markdown and formatted content
-4. **Search Functionality**: Implement advanced search filters for large note collections
-
-### Medium-Term Development
-
-5. **Collaborative Notes**: Implement multi-signature requirements for shared or collaborative note-taking
-   - Shared access for multiple addresses
-   - Permission-based editing and viewing
-   - Version history tracking
-6. **Notification System**: Off-chain bridge to alert users of new updates or shared notes
-7. **Asset Attachment**: Capability to attach digital assets or tokens to specific notes
-8. **Inter-Contract Integration**: Allow other smart contracts to interact with and store data in the notes contract
-
-### Long-Term Vision
-
-9. **Cross-Chain Synchronization**: Extend note storage to multiple blockchain networks
-10. **Decentralized UI Hosting**: Host the frontend on IPFS or similar decentralized platforms
-11. **AI-Powered Summarization**: Optional integration with AI to help users summarize their notes
-12. **Privacy Layers**: Implement zero-knowledge proofs for completely private note content
-13. **DAO Governance**: Community-driven protocol improvements and feature prioritization
-14. **Identity Management**: Integration with decentralized identity (DID) systems for user management
-
-### Enterprise Features
-
-15. **Corporate Documentation**: Adapt the system for secure corporate record-keeping
-16. **Immutable Logging**: Create time-locked logs for audit purposes
-17. **Automated Reporting**: Automatic note triggers for periodic reporting
-18. **Multi-Language Support**: Expand accessibility with internationalization
-
----
-
-## Technical Requirements
-
-- Soroban SDK
-- Rust programming language
-- Stellar blockchain network
-
-## Getting Started
-
-Deploy the smart contract to Stellar's Soroban network and interact with it using the three main functions:
-
-- `create_note()` - Create a new note with a title and content
-- `get_notes()` - Retrieve all stored notes from the contract
-- `delete_note()` - Remove a specific note by its ID
-
----
-
-**Stellar Notes DApp** - Securing Your Thoughts on the Blockchain
+  - To fetch that task back from the ledger:
+  stellar contract invoke \
+  --id CBR25RGBQTMG4ZYSGWOPGVBC5XYU6ZQFNUQGAAJKY3BA37N2XEV2STCU \
+  --source-account developer \
+  --network testnet \
+  -- \
+  get_todo \
+  --id 1
